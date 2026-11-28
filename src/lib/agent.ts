@@ -71,10 +71,6 @@ export interface EvaluateDeliverableResult {
   modelId: string;
 }
 
-/**
- * Evaluates scraped deliverable Markdown against contract acceptance criteria
- * using Vercel AI SDK structured output (`generateText` + `Output.object`).
- */
 export async function evaluateDeliverable({
   title,
   description,
@@ -114,7 +110,6 @@ export async function evaluateDeliverable({
     temperature: 0.1,
   });
 
-  // Enforce deterministic payout invariant: every criterion must pass for release
   const allCriteriaMet =
     output.criteriaBreakdown.length === acceptanceCriteria.length &&
     output.criteriaBreakdown.every((item) => item.met);

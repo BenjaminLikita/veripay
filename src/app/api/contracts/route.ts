@@ -60,11 +60,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    console.log({ rawBody });
     const parsed = ContractInputSchema.parse(rawBody);
-    console.log({ parsed });
     const escrowPublicKey = getEscrowPublicKey();
-    console.log({ escrowPublicKey });
 
     if (parsed.freelancer_wallet === escrowPublicKey) {
       return NextResponse.json(

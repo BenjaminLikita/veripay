@@ -92,7 +92,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Matte Graphite Wallet Adapter overrides */
 .wallet-adapter-button {
   background-color: #181a1f !important;
   border: 1px solid #363a44 !important;

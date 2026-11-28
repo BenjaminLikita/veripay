@@ -76,14 +76,6 @@ function normalizeContract(row: RawContractRow): Contract {
   };
 }
 
-export function isSupabaseConfigured(): boolean {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  return Boolean(url && key);
-}
-
 export function getSupabaseClient(): SupabaseClient {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const key =
@@ -189,7 +181,6 @@ export async function createContract(
     })
     .select("*")
     .single();
-  console.log({ error, data });
 
   if (error || !data) {
     throw new Error(
@@ -200,10 +191,6 @@ export async function createContract(
   return normalizeContract(data as RawContractRow);
 }
 
-/**
- * Updates contract terms only while the contract remains in DRAFT status.
- * Enforces status = 'DRAFT' at the SQL layer to prevent edits after funding.
- */
 export async function updateDraftContract(
   id: string,
   input: UpdateDraftContractInput,
@@ -270,10 +257,6 @@ export async function markContractFunded({
   return normalizeContract(data as RawContractRow);
 }
 
-/**
- * Atomically locks a FUNDED or REJECTED contract into VERIFYING so concurrent
- * requests cannot trigger duplicate audits or double payouts.
- */
 export async function claimContractForVerification({
   id,
   previousStatus,

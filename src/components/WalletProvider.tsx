@@ -14,7 +14,6 @@ import { getSolanaRpcUrl } from "@/lib/solana-shared";
 
 export function WalletProvider({ children }: { children: ReactNode }) {
   const endpoint = useMemo(() => getSolanaRpcUrl(), []);
-  // Wallet Standard adapters (Phantom, Solflare, Backpack) register automatically
   const wallets = useMemo(() => [], []);
 
   return (

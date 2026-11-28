@@ -31,10 +31,6 @@ export function getSolanaConnection(): Connection {
   return new Connection(getSolanaRpcUrl(), "confirmed");
 }
 
-/**
- * Loads the escrow Keypair from `ESCROW_PRIVATE_KEY`, supporting both Base58
- * secret keys and JSON byte arrays from `solana-keygen`.
- */
 export function getEscrowKeypair(): Keypair {
   const raw = process.env.ESCROW_PRIVATE_KEY?.trim();
   if (!raw) {
@@ -100,7 +96,6 @@ export function getEscrowPublicKey(): string {
   }
 
   if (configuredPubkey) {
-    // Validate base58 format before returning
     new PublicKey(configuredPubkey);
     return configuredPubkey;
   }
@@ -129,7 +124,6 @@ export async function getEscrowBalances(escrowAddress?: string): Promise<{
     const tokenAcc = await getAccount(connection, ata, "confirmed");
     usdc = fromBaseUnits(tokenAcc.amount, USDC_DECIMALS);
   } catch {
-    // Escrow may not have a Devnet USDC ATA yet
     usdc = 0;
   }
 
@@ -167,10 +161,6 @@ function isValidTransactionSignature(signature: string): boolean {
   }
 }
 
-/**
- * Verifies on Solana Devnet that `signature` succeeded and transferred at least
- * `expectedAmount` of `currency` to `expectedRecipient`.
- */
 export async function verifyFundingTransaction({
   signature,
   expectedRecipient,
@@ -196,7 +186,6 @@ export async function verifyFundingTransaction({
   const recipientPubkey = new PublicKey(expectedRecipient.trim()).toBase58();
   const connection = getSolanaConnection();
 
-  // Retry briefly because Devnet RPC nodes sometimes lag a few seconds after broadcast
   let tx = null;
   for (let attempt = 0; attempt < 5; attempt++) {
     tx = await connection.getParsedTransaction(cleanSig, {
@@ -280,7 +269,6 @@ export async function verifyFundingTransaction({
     };
   }
 
-  // SPL USDC verification using pre/post token balances
   const balanceChanges = new Map<number, { pre: bigint; post: bigint }>();
 
   for (const pre of tx.meta?.preTokenBalances ?? []) {
@@ -348,10 +336,6 @@ export interface ReleaseEscrowResult {
   explorerUrl: string;
 }
 
-/**
- * Signs and broadcasts a Solana Devnet transfer from the configured escrow
- * wallet (`ESCROW_PRIVATE_KEY`) to `recipientAddress`.
- */
 export async function releaseEscrowFunds({
   recipientAddress,
   amount,

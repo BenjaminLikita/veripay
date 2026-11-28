@@ -1,6 +1,3 @@
--- VeriPay Escrow Schema for Supabase (PostgreSQL)
--- Run this in the Supabase SQL Editor before starting the app.
-
 create extension if not exists pgcrypto;
 
 create table if not exists contracts (
@@ -23,7 +20,6 @@ create table if not exists contracts (
   updated_at timestamptz not null default now()
 );
 
--- Prevent the same on-chain funding transaction from funding multiple contracts
 create unique index if not exists contracts_funding_tx_hash_unique
   on contracts (funding_tx_hash)
   where funding_tx_hash is not null;
@@ -55,8 +51,3 @@ create trigger contracts_updated_at_trigger
   before update on contracts
   for each row
   execute function set_contracts_updated_at();
-
--- Hackathon default: RLS is left disabled so anon or service-role clients work out of the box.
--- For production deployments using SUPABASE_SERVICE_ROLE_KEY exclusively on the server:
--- alter table contracts enable row level security;
--- create policy "Public read access" on contracts for select using (true);

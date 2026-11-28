@@ -88,9 +88,7 @@ export function FundEscrowPanel({ contract, onFunded }: FundEscrowPanelProps) {
       });
 
       setStageMessage("Awaiting signature in your wallet...");
-      console.log({ transaction, connection });
       const signature = await sendTransaction(transaction, connection);
-      console.log({ signature });
 
       setStageMessage("Confirming transaction on Solana Devnet...");
       const latest = await connection.getLatestBlockhash("confirmed");

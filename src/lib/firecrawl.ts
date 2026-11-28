@@ -24,7 +24,6 @@ function isDisallowedHostname(hostname: string): boolean {
     return true;
   }
 
-  // Reject private/loopback/link-local IPv4 ranges to avoid SSRF against internal hosts
   const ipv4Match = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(lower);
   if (ipv4Match) {
     const [, aStr, bStr] = ipv4Match;
@@ -45,10 +44,6 @@ function isDisallowedHostname(hostname: string): boolean {
   return false;
 }
 
-/**
- * Validates that a deliverable URL is a public HTTP/HTTPS endpoint before
- * sending it to Firecrawl.
- */
 export function validatePublicDeliverableUrl(rawUrl: string): string {
   const trimmed = rawUrl.trim();
   let parsed: URL;
@@ -71,10 +66,6 @@ export function validatePublicDeliverableUrl(rawUrl: string): string {
   return parsed.toString();
 }
 
-/**
- * Scrapes a submitted GitHub repository or live web deliverable into clean
- * Markdown via Firecrawl.
- */
 export async function scrapeDeliverableUrl(
   submissionUrl: string
 ): Promise<ScrapedDeliverable> {

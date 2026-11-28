@@ -26,14 +26,6 @@ export function getUsdcMintAddress(): string {
   return process.env.NEXT_PUBLIC_USDC_MINT?.trim() || DEFAULT_DEVNET_USDC_MINT;
 }
 
-export function getDecimalsForCurrency(currency: AssetCurrency): number {
-  return currency === "SOL" ? SOL_DECIMALS : USDC_DECIMALS;
-}
-
-/**
- * Converts a decimal amount string or number into integer base units without
- * binary floating-point rounding drift.
- */
 export function toBaseUnits(amount: number | string, decimals: number): bigint {
   const normalized =
     typeof amount === "number"
@@ -110,10 +102,6 @@ export interface BuildClientFundingTxParams {
   usdcMint?: string;
 }
 
-/**
- * Constructs an unsigned Devnet SOL or SPL USDC funding transaction ready for
- * a connected browser wallet to sign and send.
- */
 export async function buildClientFundingTransaction({
   connection,
   payer,
@@ -159,7 +147,6 @@ export async function buildClientFundingTransaction({
       true
     );
 
-    // Ensure escrow ATA exists without failing if created concurrently
     tx.add(
       createAssociatedTokenAccountIdempotentInstruction(
         payer,

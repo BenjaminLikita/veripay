@@ -258,7 +258,6 @@ async function runVerificationPipeline(
     });
     log("error", `Payout failed: ${message}`);
 
-    // Preserve the passing audit report while allowing payout retry from FUNDED
     await revertContractVerification({
       id: claimed.id,
       previousStatus: "FUNDED",

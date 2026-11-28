@@ -45,7 +45,6 @@ export async function POST(
       );
     }
 
-    // Idempotent response when the same funding transaction is submitted again
     if (contract.status === "FUNDED" && contract.funding_tx_hash === txHash) {
       const explorerUrl = getExplorerTxUrl(txHash);
       return NextResponse.json(
