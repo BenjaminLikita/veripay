@@ -18,6 +18,12 @@ export const metadata: Metadata = {
   title: "VeriPay | Autonomous Milestone Escrow on Solana",
   description:
     "Lock Solana Devnet funds in escrow, verify deliverables autonomously via Firecrawl and AI structured audits, and settle instantly on-chain.",
+  openGraph: {
+    title: "VeriPay | Autonomous Milestone Escrow on Solana",
+    description:
+      "Lock Solana Devnet funds in escrow, verify deliverables autonomously via Firecrawl and AI structured audits, and settle instantly on-chain.",
+    images: [{ url: "/logo.png", width: 512, height: 512, alt: "VeriPay Logo" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

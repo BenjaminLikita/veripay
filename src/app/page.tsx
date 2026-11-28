@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   CheckSquareIcon,
@@ -187,7 +188,13 @@ export default function HomePage() {
       <footer className="border-t border-border bg-background">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-[#636873] sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-muted-foreground">
-            <ShieldCheckIcon size={15} className="text-primary" />
+            <Image
+              src="/logo.png"
+              alt="VeriPay logo"
+              width={18}
+              height={18}
+              className="rounded-xs border border-border"
+            />
             <span>VeriPay Custody</span>
           </div>
           <p className="font-mono">

@@ -1,9 +1,9 @@
 "use client";
 
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShieldCheckIcon } from "@phosphor-icons/react/ssr";
 import { WalletConnectButton } from "@/components/WalletProvider";
 
 function NavLinks() {
@@ -44,10 +44,13 @@ export function Navbar() {
             href="/"
             className="flex items-center gap-2.5 text-[#ECEEF2] whitespace-nowrap"
           >
-            <ShieldCheckIcon
-              size={19}
-              weight="duotone"
-              className="text-[#D4A359]"
+            <Image
+              src="/logo.png"
+              alt="VeriPay logo"
+              width={24}
+              height={24}
+              className="rounded border border-[#282B32]"
+              priority
             />
             <span className="text-[15px] font-semibold tracking-tight">
               VeriPay

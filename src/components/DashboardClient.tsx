@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useWallet } from "@solana/wallet-adapter-react";
@@ -9,7 +10,6 @@ import {
   CodeIcon,
   GlobeIcon,
   PlusIcon,
-  ShieldCheckIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
 import { CreateContractForm } from "@/components/CreateContractForm";
@@ -278,9 +278,13 @@ export function DashboardClient({
 
       {filteredContracts.length === 0 ? (
         <Card className="mt-6 items-center p-10 text-center">
-          <div className="flex h-10 w-10 items-center justify-center rounded-md border border-input bg-background text-primary">
-            <ShieldCheckIcon size={20} />
-          </div>
+          <Image
+            src="/logo.png"
+            alt="VeriPay logo"
+            width={40}
+            height={40}
+            className="rounded-md border border-input"
+          />
           <h2 className="mt-2 text-base font-semibold text-foreground">
             {contracts.length === 0
               ? "No escrow contracts yet"
